@@ -1,10 +1,21 @@
-# Student Records — Installer Lab Starter
+# Student Records — Maven Installer Exercise
 
-This is the completed Student Records JavaFX app used as the starting point for the installer exercise. It uses JDK 25, Maven, JavaFX, FXML, CSS, and OpenHTMLtoPDF. Records are held in memory; there is no database.
+The starting app runs in IntelliJ IDEA. This branch adds a partially configured Maven `installer` profile. Open [TASKS.md](TASKS.md) and finish three small edits to prepare the project for packaging on macOS or Windows.
 
-`ba.unze.demo.Launcher` is the plain Java entry point. It calls `Application.launch(StudentRecordsApplication.class, args)`. FXML, CSS, and PDF templates are in `src/main/resources` and load from the classpath.
+The next branch, `step-3`, contains the solution.
 
-Run `./mvnw test` and `./mvnw javafx:run` on macOS, or `.\mvnw.cmd test` and `.\mvnw.cmd javafx:run` on Windows. Demo sign-in: **instructor / demo123**.
+## Check the Maven output
 
-The `step-2` branch starts the guided Maven installer exercise. Try it on a personal branch before comparing with `step-3`.
+After completing [TASKS.md](TASKS.md), build with `./mvnw -Pinstaller clean package` on macOS or `.\mvnw.cmd -Pinstaller clean package` on Windows. Maven's `package` phase compiles, tests, creates the main JAR, and runs the dependency-copy goal from the active `installer` profile.
 
+Check that the JAR contains the resources used by the installed app:
+
+~~~sh
+jar tf target/student-records-1.0.0.jar | grep -E '(\.fxml$|\.css$|templates/.*\.html$)'
+~~~
+
+~~~powershell
+jar tf target\student-records-1.0.0.jar | Select-String '\.fxml$|\.css$|templates/.*\.html$'
+~~~
+
+Expect `login.fxml`, `main.fxml`, `global.css`, `student-list.html`, and `confirmation.html`. The runtime dependency JARs should be in `target/installer-input/`. This Maven step prepares the files; the completed scripts on `step-5` create a native installer and rerun Maven.
