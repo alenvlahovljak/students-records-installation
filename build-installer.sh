@@ -94,10 +94,13 @@ jpackage \
     --dest "$output" \
     --name "$app_name" \
     --app-version "$app_version" \
+    --vendor "$vendor" \
+    --icon "$icon" \
     --main-jar "$jar_name" \
     --main-class ba.unze.demo.Launcher \
-    --java-options "--enable-native-access=ALL-UNNAMED"
-# TODO: add vendor, icon, package identifier, and menu bar name.
+    --java-options "--enable-native-access=ALL-UNNAMED" \
+    --mac-package-identifier "$identifier" \
+    --mac-package-name "$app_name"
 
 installers=( "$output"/*."$type" )
 if ((${#installers[@]} != 1)) || [[ ! -f "${installers[0]}" ]]; then

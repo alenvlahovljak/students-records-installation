@@ -71,10 +71,14 @@ try {
         '--dest', $output,
         '--name', $AppName,
         '--app-version', $AppVersion,
+        '--vendor', $Vendor,
+        '--icon', (Resolve-Path -LiteralPath $Icon).Path,
         '--main-jar', $jarName,
         '--main-class', 'ba.unze.demo.Launcher',
-        '--java-options', '--enable-native-access=ALL-UNNAMED'
-        # TODO: add vendor, icon, directory chooser, Start menu, and desktop shortcut.
+        '--java-options', '--enable-native-access=ALL-UNNAMED',
+        '--win-dir-chooser',
+        '--win-menu',
+        '--win-shortcut'
     )
     & $jpackage.Source @options
     if ($LASTEXITCODE -ne 0) { throw 'jpackage failed.' }
