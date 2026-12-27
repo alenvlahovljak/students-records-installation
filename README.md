@@ -1,14 +1,13 @@
-# Student Records — Dependency Staging Solution
+# Student Records — Installer Script Exercise
 
-This branch completes the Maven exercise from `step-2`. The project version is `1.0.0`. The `installer` profile copies compile and runtime dependencies to `target/installer-input` during `package`; JUnit remains test-scoped.
+The Maven `installer` profile now stages runtime JARs. This branch adds the Windows and macOS icons and starter scripts. Each starter builds a basic native package, but custom metadata and platform UI options are still missing.
 
-Run `./mvnw -Pinstaller clean package` on macOS or `.\mvnw.cmd -Pinstaller clean package` on Windows. The main JAR is `target/student-records-1.0.0.jar`. Use `jar tf` to confirm it contains FXML, CSS, and the PDF templates. The JavaFX runtime JARs in the input folder must match your operating system.
+Read [TASKS.md](TASKS.md) and complete **only the script for your operating system**. Compare with `step-5` for the solution.
 
-`Launcher` is the plain Java entry point; `StudentRecordsApplication` extends JavaFX `Application`. The next exercise is `step-4`. The completed platform scripts are in `step-5`.
 
-## Check the packaged resources
+## Check the Maven output
 
-After the Maven command above, list the FXML, CSS, and HTML templates inside the main JAR:
+Before running the script, prepare the JARs with `./mvnw -Pinstaller clean package` on macOS or `.\mvnw.cmd -Pinstaller clean package` on Windows. `package` includes compilation and tests. Then check that the main JAR contains the required resources:
 
 ~~~sh
 jar tf target/student-records-1.0.0.jar | grep -E '(\.fxml$|\.css$|templates/.*\.html$)'
@@ -18,4 +17,4 @@ jar tf target/student-records-1.0.0.jar | grep -E '(\.fxml$|\.css$|templates/.*\
 jar tf target\student-records-1.0.0.jar | Select-String '\.fxml$|\.css$|templates/.*\.html$'
 ~~~
 
-Expect `login.fxml`, `main.fxml`, `global.css`, `student-list.html`, and `confirmation.html`. Also inspect `target/installer-input/` for runtime dependencies. The Maven build does not create the native installer; the platform script on `step-5` does that and reruns Maven.
+Expect `login.fxml`, `main.fxml`, `global.css`, `student-list.html`, and `confirmation.html`. Check `target/installer-input/` for runtime JARs. After completing [TASKS.md](TASKS.md), run `./build-installer.sh` on macOS or `.\build-installer.ps1` in Windows PowerShell. The script reruns Maven and puts the installer in `dist/`.
