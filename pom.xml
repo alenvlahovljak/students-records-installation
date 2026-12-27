@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>ba.unze</groupId>
     <artifactId>student-records</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>1.0.0</version>
     <properties>
         <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -75,9 +75,8 @@
                                     <goal>copy-dependencies</goal>
                                 </goals>
                                 <configuration>
-                                    <!-- TODO: uncomment these two settings. -->
-                                    <!-- <includeScope>runtime</includeScope> -->
-                                    <!-- <outputDirectory>${project.build.directory}/installer-input</outputDirectory> -->
+                                    <includeScope>runtime</includeScope>
+                                    <outputDirectory>${project.build.directory}/installer-input</outputDirectory>
                                 </configuration>
                             </execution>
                         </executions>

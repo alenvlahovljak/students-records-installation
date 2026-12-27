@@ -1,14 +1,14 @@
-# Student Records — Maven Installer Exercise
+# Student Records — Dependency Staging Solution
 
-The starting app runs in IntelliJ IDEA. This branch adds a partially configured Maven `installer` profile. Open [TASKS.md](TASKS.md) and finish three small edits to prepare the project for packaging on macOS or Windows.
+This branch completes the Maven exercise from `step-2`. The project version is `1.0.0`. The `installer` profile copies compile and runtime dependencies to `target/installer-input` during `package`; JUnit remains test-scoped.
 
-The next branch, `step-3`, contains the solution.
+Run `./mvnw -Pinstaller clean package` on macOS or `.\mvnw.cmd -Pinstaller clean package` on Windows. The main JAR is `target/student-records-1.0.0.jar`. Use `jar tf` to confirm it contains FXML, CSS, and the PDF templates. The JavaFX runtime JARs in the input folder must match your operating system.
 
-## Check the Maven output
+`Launcher` is the plain Java entry point; `StudentRecordsApplication` extends JavaFX `Application`. The next exercise is `step-4`. The completed platform scripts are in `step-5`.
 
-After completing [TASKS.md](TASKS.md), build with `./mvnw -Pinstaller clean package` on macOS or `.\mvnw.cmd -Pinstaller clean package` on Windows. Maven's `package` phase compiles, tests, creates the main JAR, and runs the dependency-copy goal from the active `installer` profile.
+## Check the packaged resources
 
-Check that the JAR contains the resources used by the installed app:
+After the Maven command above, list the FXML, CSS, and HTML templates inside the main JAR:
 
 ~~~sh
 jar tf target/student-records-1.0.0.jar | grep -E '(\.fxml$|\.css$|templates/.*\.html$)'
@@ -18,4 +18,4 @@ jar tf target/student-records-1.0.0.jar | grep -E '(\.fxml$|\.css$|templates/.*\
 jar tf target\student-records-1.0.0.jar | Select-String '\.fxml$|\.css$|templates/.*\.html$'
 ~~~
 
-Expect `login.fxml`, `main.fxml`, `global.css`, `student-list.html`, and `confirmation.html`. The runtime dependency JARs should be in `target/installer-input/`. This Maven step prepares the files; the completed scripts on `step-5` create a native installer and rerun Maven.
+Expect `login.fxml`, `main.fxml`, `global.css`, `student-list.html`, and `confirmation.html`. Also inspect `target/installer-input/` for runtime dependencies. The Maven build does not create the native installer; the platform script on `step-5` does that and reruns Maven.
